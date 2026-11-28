@@ -1,4 +1,11 @@
-<h1 align="center">Cherri</h1>
+## FORK NOTICE
+
+This repository was derived from [x8rr/cherri](https://github.com/x8rr/cherri), licensed under AGPL-3.0. All original code was written by x8rr. Changes in this fork:
+
+- Rebranded from Cherri to Aura
+
+
+<h1 align="center">Aura</h1>
 
 <p align="center">
   <img alt="image" src="https://github.com/user-attachments/assets/d0532d69-892b-4b08-ae29-f2191295fbf7" />
