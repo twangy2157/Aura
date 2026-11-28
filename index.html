@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width">
     <link rel="icon" type="image/svg+xml" href="/assets/fav.png">
-    <title>cherri</title>
+    <title>Aura</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="/uv/uv.bundle.js"></script>
     <script src="/uv/uv.config.js"></script>
@@ -44,13 +44,12 @@
         content="unblocked, ub, school, games, gn-math, gnmath, unblockedgames, proxy, ultraviolet, scramjet, roblox, fortnite, nowgg, movies, tv, browser, webos, ubgames, apps, discord, freemovies, vm">
     <meta name="robots" content="index, nofollow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta property="og:image" content="https://cherri.x8r.dev/assets/img/cover.png">
-    <meta property="twitter:image" content="https://cherri.x8r.dev/assets/img/cover.png">
+    
     <meta name="language" content="English">
     <meta name="revisit-after" content="2 days">
     <meta name="author" content="x8r and Cherri Team">
-    <script defer src="https://cloud.umami.is/script.js"
-        data-website-id="aa852720-724b-4441-be4c-6db9ef160eb9"></script>
+    
+    
     <link rel="stylesheet" href="/assets/css/font.css">
     <link rel="stylesheet" href="/assets/icons/fonts/remixicon.css">
 
@@ -123,11 +122,7 @@
                     <i class="ri-settings-3-line"></i>
                 </a>
             </li>
-            <li>
-                <a target="_blank" href="https://discord.gg/hUYzETaQ9U" data-page="settings">
-                    <i class="ri-discord-fill"></i>
-                </a>
-            </li>
+            
             <!--
             <li class="divider"></li>
             <li style="width: 85px">
@@ -143,7 +138,7 @@
     </nav>
     <div id="homeContent">
         <h1 class="text-7xl font-medium home-gradient">
-            cherri</h1>
+            Aura</h1>
         <p id="splash" class="text-medium font-light text-white/50">
             wsp
         </p>
@@ -156,7 +151,7 @@
                 class="fas fa-spinner-third"></i>
         </div>
         <br><br>
-        <span class="online-users"><b id="user-count">0</b> users currently online</span>
+        
     </div>
 
     <div class="toast-container fixed right-4 top-4 w-1/4">
@@ -476,7 +471,7 @@
                 </div>
             </div>
 
-            <p class="version-tag">cherri <a href="https://github.com/x8rr/cherri/releases/latest"
+            <p class="version-tag">Aura <a href="https://github.com/x8rr/Aura/releases/latest"
                     target="_blank">stable v1.1.1</a></p>
         </div>
     </div>
@@ -556,7 +551,7 @@
         </p>
     </div>
 
-    <div class="games-wrapper settings-hidden">
+        <div class="games-wrapper settings-hidden">
         <input onkeyup="searchApps(this.value)" type="text" style="font-family: Arial;"
             placeholder="search through the games..." id="apps-search"
             class="h-fit p-4 px-5 w-[975px] bg-[var(--bg-2)] border-none absolute left-1/2 translate-x-[-50%] rounded-2xl transition-all focus:bg-[var(--bg-3)] focus:outline-none ">
@@ -1240,21 +1235,19 @@
             })
         }
 
-        async function getActiveUsers() {
-            const endpoint = "https://api.x8r.dev/api/umami"
-            const res = await fetch(endpoint)
-            const data = await res.json()
+        
+             
+        
 
-            console.log("CURRENT VISITORS:" + data.visitors)
-            document.getElementById("user-count").textContent = data.visitors
-        }
+        
 
-        getActiveUsers()
+        
+            
 
-        setInterval(() => {
-            getActiveUsers()
-        }, 30000)
+            
 
+        
+        
         function setWisp(i) {
             if (!i) return
 
@@ -1271,7 +1264,6 @@
                 return
             }
             console.log("Wisp checks passed (2/4)")
-
             if (!i.startsWith("wss://") && !i.startsWith("ws://")) {
                 showToast("error", "Wisp server must start with ws(s)://", "fas fa-times-circle")
                 return
