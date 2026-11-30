@@ -1,0 +1,125 @@
+const link = document.getElementById('css-theme-link');
+const theme = localStorage.getItem('cherri_theme') ?? 'default';
+
+if (theme !== 'default') {
+    link.href = `/assets/css/themes/${theme}.css`;
+} else {
+    link.href = '/assets/css/colors.css';
+}
+
+(function () {
+    'use strict';
+
+    function swapCase(match) {
+        if (match === match.toUpperCase()) return 'SUS';
+        if (match[0] === match[0].toUpperCase()) return 'Sus';
+        return 'sus';
+    }
+
+    function renameNode(root) {
+        if (!root) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+            const p = n.parentElement;
+            if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+            if (p.closest('#settings-info')) continue;
+            if (/cherri/i.test(n.nodeValue)) {
+                n.nodeValue = n.nodeValue.replace(/cherri/gi, swapCase);
+            }
+        }
+    }
+
+    function renameAll() {
+        if (/cherri/i.test(document.title)) {
+            document.title = document.title.replace(/cherri/gi, swapCase);
+        }
+        renameNode(document.body);
+        document.querySelectorAll('input[placeholder]').forEach(function (el) {
+            el.placeholder = el.placeholder.replace(/cherri/gi, swapCase);
+        });
+    }
+
+    function startRename() {
+        renameAll();
+        new MutationObserver(function (muts) {
+            muts.forEach(function (m) {
+                m.addedNodes.forEach(function (node) {
+                    if (node.nodeType === 1) renameNode(node);
+                    else if (node.nodeType === 3 && node.parentElement) renameNode(node.parentElement);
+                });
+            });
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startRename);
+    } else {
+        startRename();
+    }
+
+    var ALLOWED_HOSTS = ['discord.gg', 'github.com'];
+
+    function isAllowedUrl(url) {
+        if (url === undefined || url === null || url === '' || url === 'about:blank') return true;
+        try {
+            var u = new URL(String(url), location.href);
+            if (u.origin === location.origin) return true;
+            return ALLOWED_HOSTS.some(function (h) {
+                return u.hostname === h || u.hostname.endsWith('.' + h);
+            });
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function guardWindow(win) {
+        try {
+            if (!win || win.__susGuarded) return;
+            var realOpen = win.open;
+            win.open = function (url) {
+                if (isAllowedUrl(url)) return realOpen.apply(win, arguments);
+                console.log('[sus] blocked popup:', url);
+                return null;
+            };
+            win.__susGuarded = true;
+
+            win.document.addEventListener('click', function (e) {
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                var t = (a.getAttribute('target') || '').toLowerCase();
+                if ((t === '_blank' || t === '_top' || t === '_parent') && !isAllowedUrl(a.href)) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    console.log('[sus] blocked ad link:', a.href);
+                }
+            }, true);
+
+            function sweep() {
+                try {
+                    win.document.querySelectorAll('a[href], div[onclick], div[data-href]').forEach(function (el) {
+                        if (el.closest('.blurOverlay, nav, .tabs')) return;
+                        var href = el.getAttribute('href') || '';
+                        if (href && isAllowedUrl(href)) return;
+                        var cs = win.getComputedStyle(el);
+                        if (cs.position !== 'fixed' && cs.position !== 'absolute') return;
+                        var r = el.getBoundingClientRect();
+                        if (r.width >= win.innerWidth * 0.9 && r.height >= win.innerHeight * 0.9) {
+                            el.remove();
+                            console.log('[sus] removed full-screen overlay');
+                        }
+                    });
+                } catch (e) { }
+            }
+            setInterval(sweep, 1000);
+        } catch (e) { }
+    }
+
+    guardWindow(window);
+
+    setInterval(function () {
+        document.querySelectorAll('iframe').forEach(function (f) {
+            try { guardWindow(f.contentWindow); } catch (e) { }
+        });
+    }, 250);
+})();
